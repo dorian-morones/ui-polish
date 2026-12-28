@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.0
+
+- The plugin now lives in `plugins/ui-polish`, so installs no longer include the
+  examples, evals and image sources. The install commands are the same.
+- `scan.sh` is replaced by `references/search.md`, which holds the same patterns.
+  It works without a shell.
+
 ## 1.0.0
 
 First release as a plugin.
