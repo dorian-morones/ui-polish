@@ -44,9 +44,23 @@ Dialogs, rows, loading, feedback and motion. Rule numbers match the list in `SKI
 - **Spot it:** several loading states in a row, such as a card grid, then "No
   messages yet", then grey bars, then the list. Skeletons that don't match what
   replaces them are the same problem.
+- **Also:** one grey block standing in for a whole view, or a page fallback that
+  differs from the view's own loading state.
 - **Fix:** one skeleton, shaped like the final content, that is replaced once.
   Load the screen's data behind one boundary instead of one per component. Show
   the empty state only after loading has finished and returned nothing.
+- **Shape:** build it from the same frames as the real screen. A table gets its
+  header, its real columns and a few rows, six to eight, with the avatars, second
+  lines and buttons they hold. Tiles, tabs, cards and fields keep their real
+  sizes and grid. Give text bars the full line height of the text they replace.
+- **Share it:** the page fallback and the view use the same skeleton, built from
+  shared pieces, and it changes together with the view's layout.
+- **Accessibility:** hide the shapes from screen readers and announce "Loading"
+  once. Stop the pulse for people who prefer reduced motion.
+- **Leave:** short waits inside a button or a single field, and lengths you can't
+  know in advance. Guess a typical number of rows.
+- **Check:** slow the API down and compare positions before and after. Nothing
+  above the part whose length varies may move.
 
 ## 27. No toast for the obvious
 
