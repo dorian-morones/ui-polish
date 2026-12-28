@@ -1,0 +1,10 @@
+{
+  "name": "ui-polish",
+  "version": "1.0.0",
+  "description": "Thirty-four checks that find and fix what makes an interface look AI-generated: filler text, AI words, glows and gradients, emoji icons, invented numbers, vague errors, layout shift, cluttered charts and more.",
+  "author": { "name": "Dorian Morones", "url": "https://github.com/dorian-morones" },
+  "homepage": "https://github.com/dorian-morones/ui-polish",
+  "repository": "https://github.com/dorian-morones/ui-polish",
+  "license": "MIT",
+  "keywords": ["ui", "design-review", "frontend", "ux-writing", "ai-slop", "claude-code", "skills"]
+}

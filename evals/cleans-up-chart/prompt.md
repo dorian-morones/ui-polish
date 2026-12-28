@@ -1,0 +1,7 @@
+---
+max_turns: 30
+timeout_seconds: 600
+allowed_tools: [Read, Glob, Grep, Skill, Edit, Write]
+---
+
+Polish the chart in src/RevenueChart.tsx. Make the fixes.

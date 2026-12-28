@@ -1,0 +1,12 @@
+{
+  "name": "ui-polish",
+  "description": "Find and fix what makes an interface look AI-generated",
+  "owner": { "name": "Dorian Morones" },
+  "plugins": [
+    {
+      "name": "ui-polish",
+      "source": "./",
+      "description": "Thirty-four checks that find and fix what makes an interface look AI-generated."
+    }
+  ]
+}
