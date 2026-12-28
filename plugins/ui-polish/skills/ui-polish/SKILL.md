@@ -15,7 +15,7 @@ something. The aim is a screen where everything left helps someone do the task.
 2. **Look at it running.** Open the screen at desktop and phone width and take
    screenshots. Include the loading, empty and error states and any dialogs.
    If you cannot run it, say so and work from the code.
-3. **Find candidates.** Search the source with the patterns in
+3. **Find candidates.** Search the source for the words in
    `references/search.md`. For one or two files, read them instead. Matches are
    lines worth reading, not verdicts, and search can't see rules 5, 9, 18 and 26.
 4. **Read the rules, then audit.** The list below is a summary. The reference files

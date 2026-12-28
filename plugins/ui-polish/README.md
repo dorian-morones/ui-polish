@@ -5,12 +5,6 @@ rules, covering filler text, slogans, invented numbers, gradients, badges, layou
 shift, loading states, vague errors, charts and spacing. Most of the fixes remove
 something.
 
-## Install
-
-```
-/plugin install ui-polish --marketplace dorian-morones/ui-polish
-```
-
 ## Use
 
 Ask in plain words:
