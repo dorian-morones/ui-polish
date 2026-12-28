@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- `references/search.md` now lists words to look for instead of regular
+  expressions, which the plugin directory reads as shell code.
+
 ## 1.1.0
 
 - The plugin now lives in `plugins/ui-polish`, so installs no longer include the

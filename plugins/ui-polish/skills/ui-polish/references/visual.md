@@ -93,7 +93,7 @@ Color, type, borders, icons, spacing and alignment. Rule numbers match the list 
 - **Fix:** give them one shared left edge and one control height. Fix the parent's
   padding, grid or gap, and delete the one-off margins that caused the drift.
   Don't add a nudge to cancel another nudge.
-- **Check:** compare `getBoundingClientRect().left` for items that should line up.
+- **Check:** measure the rendered left edge of items that should line up.
   Optical adjustments, such as an icon centered by eye, are fine if deliberate.
 
 ## 19. No glows, gradients or grid backgrounds
@@ -147,8 +147,8 @@ Color, type, borders, icons, spacing and alignment. Rule numbers match the list 
 - **Spot it:** a sharp image inside a rounded card, or buttons side by side with
   different corner shapes.
 - **Fix:** inner radius = outer radius minus the gap between the edges, never
-  below 0. A 24px card with 12px padding holds 12px corners. Derive it with
-  `calc()` from tokens. Neighbors at the same depth share one radius.
+  below 0. A 24px card with 12px padding holds 12px corners. Derive it
+  from tokens. Neighbors at the same depth share one radius.
 - **Leave:** elements far from the corner, which use the normal radius, and shapes
   that are round on purpose, such as avatars.
 

@@ -1,216 +1,81 @@
-# Search patterns
+# What to search for
 
-Regular expressions that find lines worth reading for most of the rules. They are
-candidates, not verdicts: read each match in context before you call it a problem.
+Words that lead to lines worth reading, for most of the rules. A match is a
+candidate, not a verdict: read it in context before you call it a problem.
 
-Search the project's own source with your search tool, one pattern at a time. Look
-in `tsx`, `jsx`, `ts`, `js`, `vue`, `svelte`, `astro`, `html`, `css` and `scss`
-files. Skip dependencies, build output, minified files and `.d.ts` files. If a
-pattern has more than about 15 matches, read a sample and note the count.
+Search the project's own component, page and style files with your search tool.
+Skip dependencies, build output and minified files. If a word has more than about
+15 matches, read a sample and note the count. Names differ between projects, so
+also search for whatever this project calls the same thing.
 
-Rules 5, 9, 18 and 26 need eyes, not search. Rule 5 has one pattern, for status
+Rules 5, 9, 18 and 26 need eyes, not search. Rule 5 has one entry, for status
 strings only.
 
-**Rule 1.** Colored side borders
-
-```text
-border-(left|inline-start)(-width|-color)?:[^;]*([2-9]px|#|var|rgb)|border-l-([2-9]|\[|[a-z]+-[0-9])|border(Left|InlineStart)(Width|Color)?[=:]
-```
-
-**Rule 2.** Helper text to question
-
-```text
-(helper|help|hint|description|subtitle)(Text)?=|<(FormDescription|CardDescription|DialogDescription|HelperText|FieldDescription)
-```
-
-**Rule 3.** Dialogs (check whether one opens another)
-
-```text
-<(Dialog|Modal|AlertDialog|Drawer|Sheet)(\.Root)?[ >]|<dialog|showModal\(
-```
-
-**Rule 4.** Slogan-like copy and vague buttons
-
-```text
->[[:space:]]*(Submit|OK|Ok|Confirm)[[:space:]]*<|[Uu]tilize|[Ii]nitiate |[Ll]et(’|'|&apos;|&#39;)s go|[Ss]upercharge|[Uu]nleash|[Ss]eamless|[Ee]ffortless|finally free|[Uu]nlock |[Gg]ame-chang|[Cc]utting-edge|[Ee]levate |[Rr]eimagined|[Gg]et started
-```
-
-**Rule 5.** Status strings joined with separators
-
-```text
-[A-Za-z0-9}] (·|•|&middot;|&bull;) [A-Za-z0-9{]
-```
-
-**Rule 6.** Badges (check whether every row has one)
-
-```text
-<(Badge|Tag|Chip|Pill|StatusBadge)s?[ >.]|class(Name)?="[^"]*(badge|pill|chip)
-```
-
-**Rule 7.** Raw images (check for reserved space)
-
-```text
-<img[ >]|<img$
-```
-
-**Rule 8.** Small row links and clickable divs
-
-```text
->[[:space:]]*(View|Edit|Open|Details|View details|Read more)[[:space:]→]*<|<(div|li|tr)[^>]*onClick
-```
-
-**Rule 8.** Lists cut off or shown whole (check long ones)
-
-```text
-\.slice\(0,|[Ss]how (more|all)|[Ll]oad more
-```
-
-**Rule 10.** Loading and empty states
-
-```text
-<[A-Za-z.]*(Skeleton|Spinner|Loader|Suspense)|isLoading|animate-pulse|No [a-z]+ (yet|found)
-```
-
-**Rule 11.** Drawn images (check whether a photo belongs there)
-
-```text
-<(linearGradient|radialGradient)|(linear|radial|conic)-gradient\(|bg-(gradient-to|linear|radial|conic)-
-```
-
-**Rule 12.** Sparkle, magic and emoji icons
-
-```text
-[Ss]parkles?([^a-z]|$)|[Ww]and(2|Sparkles|Magic)|[Mm]agic-?[Ww]and|✨|🪄|🚀|🔥|💰|🎉|📈|📊|⚙️|💡|⚡|🎯|🔒|✅|⭐|👋
-```
-
-**Rule 13.** Date and number formatting (check for more than one style)
-
-```text
-toLocale(Date|Time)?String\(|toFixed\(|Intl\.(DateTime|Number)Format|(dayjs|moment|format)\([^)]*\)?.*(YYYY|yyyy|MMM)
-```
-
-**Rule 14.** Hard-coded hues (check that each one means something)
-
-```text
-(bg|text)-(red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose)-[0-9]|color(Scheme|Palette)=
-```
-
-**Rule 14.** Monospace, extra-heavy type (all caps: see 21)
-
-```text
-font-(mono|extrabold|black)([^a-z-]|$)|font-family:[^;]*mono|font-?[wW]eight[:=][^;,]*[89]00
-```
-
-**Rule 15.** Primary buttons (check for more than one per screen)
-
-```text
-variant="(primary|solid|default|contained|filled)"|class(Name)?="[^"]*(btn-primary|button-primary|bg-primary)
-```
-
-**Rule 16.** Borders (check for boxes inside boxes)
-
-```text
-border:[[:space:]]*[1-9]|class(Name)?="([^"]* )?border[ "]|borderWidth=
-```
-
-**Rule 17.** Page widths (check that sibling pages match)
-
-```text
-max-width:|max-w-|max(W|Width)[=:]
-```
-
-**Rule 19.** Glows, gradient text and grid backgrounds (gradients: see 11)
-
-```text
-background-clip:[[:space:]]*text|bg-clip-text|backgroundClip|blur-(2xl|3xl)|shadow-[a-z]+-[0-9]+/|drop-shadow-\[|bg-(grid|dot)|background-size:[^;]*px
-```
-
-**Rule 20.** Live dots (check each one against real data)
-
-```text
-animate-ping|[Pp]ulse|[Ll]ive-?[Dd]ot|>[[:space:]]*(Live|LIVE)[[:space:]]*<
-```
-
-**Rule 21.** Eyebrow labels
-
-```text
-[Ee]yebrow|[Kk]icker|[Oo]verline|text-transform:[[:space:]]*uppercase|class(Name)?="[^"]*uppercase
-```
-
-**Rule 22.** Inner scroll areas and hidden scrollbars
-
-```text
-overflow(-[xy])?:[[:space:]]*(auto|scroll)|overflow-([xy]-)?(auto|scroll)|scrollbar
-```
-
-**Rule 23.** Font sizes (count the different values)
-
-```text
-font-size:|fontSize[=:]|text-(xs|sm|base|lg|[2-9]?xl|\[[0-9])
-```
-
-**Rule 24.** Unusual characters
-
-```text
-¶|§|✦|—|&mdash;|&sect;|&para;
-```
-
-**Rule 25.** Numbers to trace to a source
-
-```text
-[0-9][0-9,.]*[KkMm]?\+|99\.[0-9]+%|[^0-9a-zA-Z][0-9]+x (faster|more|better)|[Hh]appy (customers|users)|[Tt]rusted by
-```
-
-**Rule 27.** Success toasts
-
-```text
-toast(\.success)?\(|toaster\.|[Ss]uccessfully|Success!
-```
-
-**Rule 28.** Vague errors
-
-```text
-[Ss]omething went wrong|[Oo]ops|[Tt]ry again later|[Aa]n error occurred
-```
-
-**Rule 29.** Arrows on buttons and links
-
-```text
-→|&rarr;|<(Fi|Lu|Hi)?Arrow(Up)?Right
-```
-
-**Rule 30.** Scroll reveals
-
-```text
-whileInView|IntersectionObserver|useInView|data-aos|animation-timeline|ScrollTrigger|[Ff]ade-?([Ii]n|[Uu]p)
-```
-
-**Rule 30.** Count-ups, hover growth and transition all
-
-```text
-[Cc]ount-?[Uu]p|[Aa]nimatedNumber|NumberFlow|hover:(scale|-translate)|whileHover|transition-all|transition:[[:space:]]*all
-```
-
-**Rule 31.** Numbered items (check that the order matters)
-
-```text
-["'>]0[1-9]["'<.]|padStart\(2
-```
-
-**Rule 32.** Corner radii (check nested ones)
-
-```text
-border-radius:|borderRadius[=:]|rounded-(sm|md|lg|[2-4]?xl|full|\[)
-```
-
-**Rule 33.** Charts (check titles, gridlines, legends and smoothing)
-
-```text
-<(Line|Bar|Area|Pie|Radar|Composed|Scatter)Chart|<(CartesianGrid|Legend)|type="(monotone|natural|basis)"|curve(Monotone|Natural|Basis|Cardinal)|tension:|([Ll]ine|[Bb]ar|[Pp]ie|[Aa]rea) chart
-```
-
-**Rule 34.** One-off spacing values
-
-```text
-(^|[^a-z])(-?[mp][trblxy]?|gap(-[xy])?|space-[xy])-\[[0-9]|(margin|padding|gap)(-[a-z]+)*:[^;]*[^0-9.]([1-9]|[1-9][0-9])*[13579]px
-```
+## Copy and content
+
+- **2. Extra text:** props and components named `description`, `subtitle`,
+  `helperText`, `hint` or `caption`.
+- **4. Slogans and vague buttons:** `supercharge`, `unlock`, `unleash`, `elevate`,
+  `seamless`, `effortless`, `reimagined`, `game-changing`, `cutting-edge`,
+  `utilize`, `initiate`, `get started`, `let's go`. Buttons that only say
+  `Submit`, `OK` or `Confirm`.
+- **5. Status strings:** a middle dot or bullet between short words.
+- **13. Dates and numbers:** `toLocaleString`, `toLocaleDateString`, `toFixed`,
+  `DateTimeFormat`, `NumberFormat`, and date patterns such as `YYYY` or `MMM`.
+  Check for more than one style.
+- **21. Eyebrow labels:** `eyebrow`, `kicker`, `overline`, `uppercase`.
+- **24. Unusual characters:** em dashes, section signs, pilcrows, decorative stars.
+- **25. Claims:** `trusted by`, `happy customers`, `loved by`, `uptime`, `faster`,
+  and numbers followed by a plus sign.
+- **28. Vague errors:** `something went wrong`, `oops`, `try again later`,
+  `an error occurred`.
+- **31. Decorative numbers:** `01`, `02` and `03` as text, and numbers padded to
+  two digits.
+
+## Visual style
+
+- **1. Side stripes:** `border-left`, `borderLeft`, `border-l`, and
+  `border-inline-start` with a width or a color.
+- **6. Badges:** `Badge`, `Tag`, `Chip`, `Pill`. Check whether every row has one.
+- **11. Drawn images:** `gradient` in backgrounds and in SVG. Check whether a
+  photo belongs there.
+- **12. Sparkle and emoji icons:** `sparkle`, `wand`, `magic`, and emoji in
+  headings, menus and lists.
+- **14. Color and type without meaning:** color names with a number, such as
+  `purple-500`. Also `mono`, `extrabold`, `black`, and weights of 800 or 900.
+- **15. Primary buttons:** `primary`, `contained` and `filled` variants. Check for
+  more than one per screen.
+- **16. Borders:** `border`. Check for boxes inside boxes.
+- **17. Page widths:** `max-width`, `maxWidth`, `max-w`. Check that sibling pages
+  match.
+- **19. Glows and patterns:** `background-clip`, `bg-clip-text`, `blur`, colored
+  shadows, and `background-size` with a small tile.
+- **20. Live dots:** `ping`, `pulse`, `live`. Trace each one to real data.
+- **22. Inner scroll areas:** `overflow` with `auto` or `scroll`, and `scrollbar`.
+- **23. Font sizes:** `font-size`, `fontSize`, and size classes such as `text-sm`.
+  Count the different values.
+- **29. Arrows:** right arrow characters, and icons such as `ArrowRight`.
+- **32. Corners:** `border-radius`, `borderRadius`, `rounded`. Check nested ones.
+- **34. Spacing:** odd pixel values in `margin`, `padding` and `gap`, and one-off
+  values in square brackets.
+
+## Behavior
+
+- **3. Dialogs:** `Dialog`, `Modal`, `Drawer`, `Sheet`, `showModal`. Check whether
+  one opens another.
+- **7. Images without reserved space:** `img` tags with no width and height.
+- **8. Rows and lists:** links that only say `View`, `Edit`, `Open` or `Details`,
+  and `onClick` on a `div`, `li` or `tr`. For long lists, `slice`, `show more` and
+  `load more`.
+- **10. Loading states:** `Skeleton`, `Spinner`, `Loader`, `Suspense`, `isLoading`,
+  and empty messages such as `No results`.
+- **27. Success toasts:** `toast`, `toaster`, `successfully`.
+- **30. Decorative motion:** `whileInView`, `useInView`, `IntersectionObserver`,
+  `ScrollTrigger`, `fadeIn`, `fadeUp`, `countUp`, `whileHover`, `hover:scale`,
+  `transition-all`, and `transition` set to `all`.
+
+## Charts
+
+- **33. Charts:** `LineChart`, `BarChart`, `AreaChart`, `PieChart`,
+  `CartesianGrid`, `Legend`, and curve types such as `monotone` or `natural`. Also
+  titles that end in the word chart.

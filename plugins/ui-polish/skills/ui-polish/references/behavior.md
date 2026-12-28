@@ -28,8 +28,7 @@ Dialogs, rows, loading, feedback and motion. Rule numbers match the list in `SKI
   just the title.
 - **Fix:** make the row one link to its detail page, with hover and focus styles
   and a chevron if it helps. Use a real `<a>`: wrap the row, or stretch the title
-  link over it with `::after { position: absolute; inset: 0 }` on a positioned
-  row. Don't put `onClick` on a `div`.
+  link over it with an absolutely positioned pseudo-element that fills the row. Don't put `onClick` on a `div`.
 - **Hover:** tint the whole row, not just the title or chevron, with a quiet
   neutral background. Let it extend a little past the text so the text keeps its
   alignment. Give keyboard focus an equally clear style. Rows that do nothing

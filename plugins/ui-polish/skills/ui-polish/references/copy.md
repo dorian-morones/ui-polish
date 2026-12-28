@@ -35,9 +35,9 @@ Words, claims, dates and numbers. Rule numbers match the list in `SKILL.md`.
 ## 13. Write dates and numbers one way
 
 - **Spot it:** "Jan 4, 2027", "01/05/27" and "Friday" in one column, or
-  "$1,250.00" next to "980 USD" and "$1.4k".
+  "USD 1,250.00" next to "980 dollars" and "1.4k".
 - **Fix:** choose one format per kind of value and put it in a shared formatter
-  built on `Intl.DateTimeFormat` and `Intl.NumberFormat`. In a column of
+  built on the platform's own date and number formatting. In a column of
   numbers, right-align the values and the header, keep the same number of
   decimals, and set `font-variant-numeric: tabular-nums` so the digits line up.
 - **Leave:** a deliberate difference by context, such as "Today, 9:12 AM" in an
