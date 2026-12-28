@@ -30,17 +30,12 @@ or a column. Claims it can't verify stay in place and are listed for you.
 
 | File | Covers |
 |---|---|
-| [`SKILL.md`](skills/ui-polish/SKILL.md) | Workflow, what to protect, and the rules for every screen |
-| [`copy.md`](skills/ui-polish/references/copy.md) | Filler text, slogans, claims, errors, dates and numbers |
-| [`visual.md`](skills/ui-polish/references/visual.md) | Color, type, borders, icons, spacing and alignment |
-| [`behavior.md`](skills/ui-polish/references/behavior.md) | Dialogs, rows, loading, toasts and motion |
-| [`charts.md`](skills/ui-polish/references/charts.md) | Titles, gridlines, legends and honest marks |
-
-You can also run the scanner alone. It changes nothing:
-
-```
-bash skills/ui-polish/scan.sh <source dir>
-```
+| [`SKILL.md`](plugins/ui-polish/skills/ui-polish/SKILL.md) | Workflow, what to protect, and the rules for every screen |
+| [`copy.md`](plugins/ui-polish/skills/ui-polish/references/copy.md) | Filler text, slogans, claims, errors, dates and numbers |
+| [`visual.md`](plugins/ui-polish/skills/ui-polish/references/visual.md) | Color, type, borders, icons, spacing and alignment |
+| [`behavior.md`](plugins/ui-polish/skills/ui-polish/references/behavior.md) | Dialogs, rows, loading, toasts and motion |
+| [`charts.md`](plugins/ui-polish/skills/ui-polish/references/charts.md) | Titles, gridlines, legends and honest marks |
+| [`search.md`](plugins/ui-polish/skills/ui-polish/references/search.md) | Search patterns that find lines worth reading |
 
 ## Examples
 

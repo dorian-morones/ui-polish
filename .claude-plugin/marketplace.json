@@ -5,7 +5,7 @@
   "plugins": [
     {
       "name": "ui-polish",
-      "source": "./",
+      "source": "./plugins/ui-polish",
       "description": "Thirty-four checks that find and fix what makes an interface look AI-generated."
     }
   ]
