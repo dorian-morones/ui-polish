@@ -1,6 +1,6 @@
 {
   "name": "ui-polish",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Thirty-four checks that find and fix what makes an interface look AI-generated: filler text, AI words, glows and gradients, emoji icons, invented numbers, vague errors, layout shift, cluttered charts and more.",
   "author": {
     "name": "Dorian Morones",

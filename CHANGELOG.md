@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.2
+
+- Rule 10 (one skeleton) now says how to build one: the real screen's frames, a
+  table's columns and a few rows, one skeleton shared with the page fallback,
+  accessibility, and how to check that nothing moves.
+- `references/search.md` has more words for loading states.
+
 ## 1.1.1
 
 - `references/search.md` now lists words to look for instead of regular

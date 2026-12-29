@@ -68,7 +68,8 @@ strings only.
   and `onClick` on a `div`, `li` or `tr`. For long lists, `slice`, `show more` and
   `load more`.
 - **10. Loading states:** `Skeleton`, `Spinner`, `Loader`, `Suspense`, `isLoading`,
-  and empty messages such as `No results`.
+  `isPending`, `aria-busy`, `animate-pulse`, `shimmer`, and empty messages such as
+  `No results`. The same fixed-height grey block on many views is the usual sign.
 - **27. Success toasts:** `toast`, `toaster`, `successfully`.
 - **30. Decorative motion:** `whileInView`, `useInView`, `IntersectionObserver`,
   `ScrollTrigger`, `fadeIn`, `fadeUp`, `countUp`, `whileHover`, `hover:scale`,
